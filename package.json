@@ -1,0 +1,177 @@
+{
+  "name": "devflow-accelerator",
+  "displayName": "DevFlow Accelerator",
+  "description": "AI-powered developer productivity tool for enhanced code understanding, proactive bug prevention, and intelligent Git workflows",
+  "version": "1.0.0",
+  "publisher": "DevFlow Labs",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Extension Packs",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "productivity",
+    "ai",
+    "code-analysis",
+    "git-automation",
+    "bug-prevention",
+    "developer-tools"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devflow.analyzeCode",
+        "title": "🔍 DevFlow: Analyze Code",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.previewInsights",
+        "title": "📊 DevFlow: Preview Insights",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.createSmartPR",
+        "title": "🚀 DevFlow: Create Smart PR",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.detectBugs",
+        "title": "🐛 DevFlow: Detect Potential Bugs",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.optimizePerformance",
+        "title": "⚡ DevFlow: Performance Check",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.showDashboard",
+        "title": "📈 DevFlow: Show Dashboard",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.autofix",
+        "title": "🔧 DevFlow: Auto Fix",
+        "category": "DevFlow"
+      },
+      {
+        "command": "devflow.guideme",
+        "title": "🎯 DevFlow: Guide Me",
+        "category": "DevFlow"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "devflowExplorer",
+          "name": "DevFlow Accelerator"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devflow",
+          "title": "DevFlow Accelerator",
+          "icon": "$(activitybar)~"
+        }
+      ]
+    },
+    "views": {
+      "devflow": [
+        {
+          "id": "devflowDashboard",
+          "name": "Dashboard"
+        },
+        {
+          "id": "devflowInsights",
+          "name": "Insights"
+        },
+        {
+          "id": "devflowAnalytics",
+          "name": "Analytics"
+        },
+        {
+          "id": "devflowSettings",
+          "name": "Settings"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "devflow.analyzeCode",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      },
+      {
+        "command": "devflow.createSmartPR",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      },
+      {
+        "command": "devflow.detectBugs",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "DevFlow Accelerator Configuration",
+      "properties": {
+        "devflow.enableAIAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI-powered code analysis"
+        },
+        "devflow.autoDetectBugs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect potential bugs"
+        },
+        "devflow.enableGitAutomation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable intelligent Git workflow automation"
+        },
+        "devflow.privacyMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Process all data locally for privacy"
+        },
+        "devflow.maxAnalysisTime": {
+          "type": "number",
+          "default": 5000,
+          "description": "Maximum time for code analysis in milliseconds"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "@vscode/webview-ui-toolkit": "^1.4.0",
+    "vscode-telemetry": "^1.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "glob": "^8.0.3",
+    "mocha": "^10.1.0",
+    "typescript": "^4.9.4"
+  }
+}
